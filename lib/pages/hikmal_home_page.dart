@@ -128,7 +128,7 @@ class _HikmalHomePageState extends State<HikmalHomePage> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      'Subjects',
+                      'Mata Pelajaran',
                       style: TextStyle(
                         fontSize: 30,
                         fontWeight: FontWeight.bold,
@@ -280,6 +280,86 @@ class _HikmalHomePageState extends State<HikmalHomePage> {
                     itemBuilder: (context, c) => Padding(
                       padding: const EdgeInsets.all(8.0),
                       child: ListTile(
+                        trailing: accounts[widget.id].ketuaKelas
+                            ? IconButton(
+                                onPressed: () {
+                                  if (daftarKelas[widget.kelasId]
+                                      .pelajaran[c]
+                                      .tugas
+                                      .isEmpty) {
+                                    showDialog(
+                                      context: context,
+                                      builder: (context) => AlertDialog(
+                                        backgroundColor: Colors.grey.shade300,
+                                        title: Text(
+                                          'Anda yakin ingin menghapus mata pelajaran ini?',
+                                        ),
+                                        actions: [
+                                          ElevatedButton(
+                                            onPressed: () {
+                                              setState(() {
+                                                daftarKelas[widget.kelasId]
+                                                    .pelajaran
+                                                    .removeAt(c);
+                                                Navigator.pop(context);
+                                              });
+                                            },
+                                            style: ButtonStyle(
+                                              backgroundColor:
+                                                  WidgetStatePropertyAll(
+                                                    Colors.black,
+                                                  ),
+                                            ),
+                                            child: Text(
+                                              'Ya',
+                                              style: TextStyle(
+                                                color: Colors.white,
+                                              ),
+                                            ),
+                                          ),
+                                          ElevatedButton(
+                                            onPressed: () {
+                                              Navigator.pop(context);
+                                            },
+                                            style: ButtonStyle(
+                                              backgroundColor:
+                                                  WidgetStatePropertyAll(
+                                                    Colors.black,
+                                                  ),
+                                            ),
+                                            child: Text(
+                                              'Tidak',
+                                              style: TextStyle(
+                                                color: Colors.white,
+                                              ),
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    );
+                                  } else {
+                                    showDialog(
+                                      context: context,
+                                      builder: (context) => AlertDialog(
+                                        backgroundColor: Colors.red,
+                                        title: Text(
+                                          'Mata pelajaran ini masih aktif',
+                                          style: TextStyle(
+                                            color: Colors.black.withValues(
+                                              alpha: 0.8,
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    );
+                                  }
+                                },
+                                icon: Icon(
+                                  CupertinoIcons.trash_circle,
+                                  color: Colors.red,
+                                ),
+                              )
+                            : Text(''),
                         shape: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(10),
                           borderSide: BorderSide.none,

@@ -149,7 +149,8 @@ class _HikmalDaftarTugasPageState extends State<HikmalDaftarTugasPage> {
                                           child: Text(
                                             '!: Judul atau deskripsi tidak boleh kosong',
                                             style: TextStyle(
-                                              color: Colors.orange,fontSize: 15
+                                              color: Colors.orange,
+                                              fontSize: 15,
                                             ),
                                           ),
                                         ),
@@ -279,7 +280,6 @@ class _HikmalDaftarTugasPageState extends State<HikmalDaftarTugasPage> {
                         padding: const EdgeInsets.all(10),
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -303,7 +303,7 @@ class _HikmalDaftarTugasPageState extends State<HikmalDaftarTugasPage> {
                                       child: Text(
                                         widget.tugas[i].isiTugas,
                                         overflow: TextOverflow.fade,
-                                        maxLines: 4,
+                                        maxLines: 3,
                                         style: TextStyle(
                                           fontSize: 9,
                                           color: darkmode
@@ -336,8 +336,68 @@ class _HikmalDaftarTugasPageState extends State<HikmalDaftarTugasPage> {
                               ],
                             ),
                             Row(
-                              mainAxisAlignment: MainAxisAlignment.end,
+                              crossAxisAlignment: CrossAxisAlignment.end,
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
+                                accounts[widget.id].ketuaKelas
+                                    ? IconButton(
+                                        onPressed: () {
+                                          showDialog(
+                                            context: context,
+                                            builder: (context) => AlertDialog(
+                                              backgroundColor:
+                                                  Colors.grey.shade300,
+                                              title: Text(
+                                                'Anda yakin ingin menghapus tugas ini?',
+                                              ),
+                                              actions: [
+                                                ElevatedButton(
+                                                  onPressed: () {
+                                                    setState(() {
+                                                      widget.tugas.removeAt(i);
+                                                      Navigator.pop(context);
+                                                    });
+                                                  },
+                                                  style: ButtonStyle(
+                                                    backgroundColor:
+                                                        WidgetStatePropertyAll(
+                                                          Colors.black,
+                                                        ),
+                                                  ),
+                                                  child: Text(
+                                                    'Ya',
+                                                    style: TextStyle(
+                                                      color: Colors.white,
+                                                    ),
+                                                  ),
+                                                ),
+                                                ElevatedButton(
+                                                  onPressed: () {
+                                                    Navigator.pop(context);
+                                                  },
+                                                  style: ButtonStyle(
+                                                    backgroundColor:
+                                                        WidgetStatePropertyAll(
+                                                          Colors.black,
+                                                        ),
+                                                  ),
+                                                  child: Text(
+                                                    'Tidak',
+                                                    style: TextStyle(
+                                                      color: Colors.white,
+                                                    ),
+                                                  ),
+                                                ),
+                                              ],
+                                            ),
+                                          );
+                                        },
+                                        icon: Icon(
+                                          CupertinoIcons.trash_circle,
+                                          color: Colors.red,
+                                        ),
+                                      )
+                                    : Container(),
                                 Text(
                                   widget.tugas[i].tanggal,
                                   style: TextStyle(fontSize: 10),
@@ -352,7 +412,7 @@ class _HikmalDaftarTugasPageState extends State<HikmalDaftarTugasPage> {
                 },
               ),
             ),
-            Semangat()
+            Semangat(),
           ],
         ),
       ),

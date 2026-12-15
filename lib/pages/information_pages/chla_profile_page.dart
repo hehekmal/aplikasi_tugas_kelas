@@ -152,7 +152,7 @@ class _ChlaProfilePageState extends State<ChlaProfilePage> {
                           ),
                         ),
                         Text(
-                          "chladiola@gmail.com",
+                          accounts[widget.id].email,
                           style: TextStyle(
                             color: darkmode ? Colors.white : Colors.black,
                           ),
@@ -173,7 +173,9 @@ class _ChlaProfilePageState extends State<ChlaProfilePage> {
                         Row(
                           children: [
                             Text(
-                              lihat ? accounts[widget.id].password : "**********",
+                              lihat
+                                  ? accounts[widget.id].password
+                                  : "**********",
                               style: TextStyle(
                                 color: darkmode ? Colors.white : Colors.black,
                               ),
@@ -264,13 +266,15 @@ class _ChlaProfilePageState extends State<ChlaProfilePage> {
                     borderRadius: BorderRadius.circular(10),
                   ),
                   child: TextButton(
-                    onPressed: () {Navigator.pushReplacement(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) =>
-                            HikmalSettingsPage(id: widget.id),
-                      ),
-                    );},
+                    onPressed: () {
+                      Navigator.pushReplacement(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) =>
+                              HikmalSettingsPage(id: widget.id),
+                        ),
+                      );
+                    },
                     child: Text(
                       "Cancel",
                       style: TextStyle(color: Colors.grey.shade800),
